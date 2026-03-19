@@ -1,0 +1,73 @@
+<div class="kontejner detalji-page" *ngIf="igracka; else nijePronadjena">
+  <a routerLink="/igracke" class="btn-nazad">← Nazad na sve igračke</a>
+
+  <div class="detalji-layout">
+    <div class="profil-left">
+      <div class="main-slika kartica">
+        <img [src]="igracka.slika" alt="{{ igracka.naziv }}" class="slika-img">
+      </div>
+
+      <div *ngIf="!korpaServis.jeUKorpi(igracka.id)">
+        <button class="btn btn-zeleno btn-full" (click)="rezervisi()">Naruči Igračku</button>
+      </div>
+      <div *ngIf="korpaServis.jeUKorpi(igracka.id)" class="btn-rez">✓ Igracka je u vasoj korpi</div>
+
+      <div *ngIf="poruka" class="msg-success mt">{{ poruka }}</div>
+      <div *ngIf="greskaP" class="msg-error mt">{{ greskaP }}</div>
+    </div>
+
+    <div class="profil-right">
+      <div class="tip-badge">{{ formatTip(igracka.tip) }}</div>
+      <h1 class="naziv-igracke">{{ igracka.naziv }}</h1>
+
+      <div class="cena-row">
+        <span class="cena">{{ igracka.cena | number }} RSD</span>
+        <app-ocena [ocena]="prosekOcena" [ukupnoRecenzija]="igracka.recenzije.length" [mozeKliknuti]="false"></app-ocena>
+      </div>
+
+      <p class="opis">{{ igracka.opis }}</p>
+
+      <table class="detalji-table">
+        <tr><td class="label">Uzrast</td><td>{{ igracka.uzrast }}</td></tr>
+        <tr><td class="label">Ciljna Grupa</td><td>{{ formatCiljnaGrupa(igracka.ciljnaGrupa) }}</td></tr>
+        <tr><td class="label">Datum Proizvodnje</td><td>{{ igracka.datumProizvodnje | date:'dd.MM.yyyy' }}</td></tr>
+        <tr><td class="label">Broj Recenzija</td><td>{{ igracka.recenzije.length }}</td></tr>
+      </table>
+
+      <h2 class="recenzije-title">Recenzije Korisnika</h2>
+
+      <div *ngIf="igracka.recenzije.length === 0" class="no-recenzija">Jos uvek nema recenzija.</div>
+
+      <div class="recenzije-list">
+        <div *ngFor="let recenzija of igracka.recenzije" class="recenzija kartica">
+          <div class="recenzija-top">
+            <strong class="recenzija-ime">{{ recenzija.korisnikIme }}</strong>
+            <app-ocena [ocena]="recenzija.ocena" [prikaziTekst]="false" [mozeKliknuti]="false"></app-ocena>
+            <span class="recenzija-date">{{ recenzija.datum | date:'dd.MM.yyyy' }}</span>
+          </div>
+          <p class="recenzija-text">{{ recenzija.komentar }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="korisnikServis.jePrijavljen()" class="add-recenzija kartica">
+        <h3>Napisite Recenziju</h3>
+        <div class="form-group">
+          <label>Vasa Ocena</label>
+          <app-ocena [ocena]="novaOcena" [mozeKliknuti]="true" [prikaziTekst]="false" (ocenaIzabrana)="novaOcena = $event"></app-ocena>
+        </div>
+        <div class="form-group">
+          <label>Komentar</label>
+          <textarea [(ngModel)]="noviKomentar" rows="3" placeholder="Podelite vase iskustvo..."></textarea>
+        </div>
+        <button class="btn btn-zeleno" (click)="dodajRecenziju()">Posalji Recenziju</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #nijePronadjena>
+  <div class="kontejner empty-state">
+    <p>Igracka nije pronadjena.</p>
+    <a routerLink="/igracke" class="btn btn-zeleno">Nazad na sve igracke</a>
+  </div>
+</ng-template>

@@ -1,0 +1,107 @@
+<div class="kontejner korpa-page">
+  <h1 class="section-title">Moja Korpa</h1>
+
+  <div *ngIf="poruka" class="msg-success">{{ poruka }}</div>
+  <div *ngIf="greskaP" class="msg-error">{{ greskaP }}</div>
+
+  <div *ngIf="stavke.length === 0" class="empty-state">
+    <p>Vasa korpa je prazna.</p>
+    <a routerLink="/igracke" class="btn btn-zeleno">Pregledaj Igračke</a>
+  </div>
+
+  <div *ngIf="stavke.length > 0" class="korpa-content">
+    <div class="stavke-list">
+      <div *ngFor="let stavka of stavke" class="stavka-wrap">
+        <div *ngIf="stavkaZaIzmenu?.id !== stavka.id" class="stavka-item kartica">
+          <img [src]="stavka.igracka.slika" [alt]="stavka.igracka.naziv" class="stavka-img" />
+          <div class="stavka-details">
+            <div class="stavka-naziv">
+              <a [routerLink]="['/igracke', stavka.igracka.id]">{{ stavka.igracka.naziv }}</a>
+            </div>
+            <div class="stavka-igracka-meta">{{ formatTip(stavka.igracka.tip) }} · {{ stavka.igracka.uzrast }} · {{ formatGrupa(stavka.igracka.ciljnaGrupa) }}</div>
+            <div class="stavka-igracka-meta">Datum proizvodnje: {{ stavka.igracka.datumProizvodnje | date:'dd.MM.yyyy' }}</div>
+
+            <div class="kolicina-wrap" *ngIf="stavka.status === 'rezervisano'">
+              <button class="btn-kol" (click)="promeniKolicinu(stavka, -1)">−</button>
+              <span class="kolicina-num">{{ stavka.kolicina }}</span>
+              <button class="btn-kol" (click)="promeniKolicinu(stavka, 1)">+</button>
+            </div>
+
+            <div *ngIf="stavka.status === 'pristiglo'" class="ocena-row">
+              <span class="ocena-text">Vaša ocena:</span>
+              <app-ocena
+                [ocena]="stavka.ocenaKorisnika || 0"
+                [mozeKliknuti]="!stavka.ocenaKorisnika"
+                [prikaziTekst]="false"
+                (ocenaIzabrana)="oceniIgracku(stavka, $event)">
+              </app-ocena>
+              <span *ngIf="!stavka.ocenaKorisnika" class="ocena-hint">Kliknite da ocenite</span>
+              <span *ngIf="stavka.ocenaKorisnika" class="ocena-hint">{{ stavka.ocenaKorisnika }}/5 ★</span>
+            </div>
+          </div>
+          <div class="stavka-right">
+            <span class="stavka-price">{{ stavka.igracka.cena * stavka.kolicina | number }} RSD</span>
+            <span class="status-badge" [ngClass]="dajStatusKlasu(stavka.status)">{{ formatStatus(stavka.status) }}</span>
+            <div class="stavka-btns">
+              <button *ngIf="stavka.status === 'rezervisano'" class="btn btn-sivo btn-sm" (click)="otvoriIzmenu(stavka)">Izmeni</button>
+              <button *ngIf="stavka.status === 'rezervisano'" class="btn btn-gr btn-sm" (click)="simulirajPristiglo(stavka)">Označi kao Primljeno</button>
+              <button *ngIf="stavka.status === 'pristiglo'" class="btn btn-crv btn-sm" (click)="ukloniStavku(stavka)">Ukloni</button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="stavkaZaIzmenu?.id === stavka.id" class="edit-form kartica">
+          <h3 class="edit-form-naslov"> Izmena: {{ stavka.igracka.naziv }}</h3>
+          <div class="edit-grid">
+            <div class="form-group"><label>Naziv</label><input type="text" [(ngModel)]="formaIzmene.naziv" /></div>
+            <div class="form-group"><label>Cena (RSD)</label><input type="number" [(ngModel)]="formaIzmene.cena" /></div>
+            <div class="form-group"><label>Uzrast</label><input type="text" [(ngModel)]="formaIzmene.uzrast" /></div>
+            <div class="form-group">
+              <label>Tip</label>
+              <select [(ngModel)]="formaIzmene.tip">
+                <option value="kocke">Kocke</option>
+                <option value="slikovnice">Slikovnice</option>
+                <option value="figure">Figure</option>
+                <option value="zivotinje">Životinje</option>
+                <option value="vozila">Vozila</option>
+                <option value="sport">Sport</option>
+                <option value="edukativne">Edukativne</option>
+                <option value="kreativne">Kreativne</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ciljna Grupa</label>
+              <select [(ngModel)]="formaIzmene.ciljnaGrupa">
+                <option value="svi">Za svu decu</option>
+                <option value="devojcica">Za devojcice</option>
+                <option value="decak">Za decake</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Datum Proizvodnje</label><input type="date" [(ngModel)]="formaIzmene.datumProizvodnje" /></div>
+          </div>
+          <div class="form-group"><label>Opis</label><textarea [(ngModel)]="formaIzmene.opis" rows="3"></textarea></div>
+          <div class="edit-form-dugmad">
+            <button class="btn btn-zeleno" (click)="sacuvajIzmenu(stavka)">Sacuvaj</button>
+            <button class="btn btn-sivo" (click)="otkaziIzmenu()">Otkazi</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ukupno kartica">
+      <h3>Pregled Narudzbine</h3>
+      <div class="ukupno-item" *ngFor="let stavka of stavke">
+        <span>{{ stavka.igracka.naziv }} x{{ stavka.kolicina }}</span>
+        <span>{{ stavka.igracka.cena * stavka.kolicina | number }} RSD</span>
+      </div>
+      <div class="ukupno-total">
+        <strong>Ukupno:</strong>
+        <strong class="price-green">{{ korpaServis.dajUkupnuCenu() | number }} RSD</strong>
+      </div>
+      <div class="ukupno-note">
+        <span>Ukoliko neke igračke koje ste naručili nisu na stanju, kontaktiraćemo vas preko e-mail adrese.</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="kontejner stranica-profil">
+  <h1 class="section-title">Moj Profil</h1>
+
+  <div *ngIf="poruka" class="msg-success">{{ poruka }}</div>
+  <div *ngIf="greskaP" class="msg-error">{{ greskaP }}</div>
+
+  <div class="profil-layout">
+    <div class="profil-left">
+      <div class="avatar-card kartica">
+        <div class="avatar">{{ inicijali }}</div>
+        <div class="avatar-name">{{ korisnik?.ime }} {{ korisnik?.prezime }}</div>
+        <div class="avatar-mail">{{ korisnik?.email }}</div>
+      </div>
+
+      <div class="omiljeni-card kartica">
+        <h3>Omiljeni Tipovi</h3>
+        <div *ngIf="korisnik?.omiljeniTipovi?.length === 0" class="no-omiljenih">Niste izabrali omiljene tipove.</div>
+        <div class="tipovi-list">
+          <span *ngFor="let tip of korisnik?.omiljeniTipovi" class="tip-badge">{{ formatTip(tip) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="profil-right kartica">
+      <h2 class="section-title">Izmena Podataka</h2>
+
+      <div class="two-col">
+        <div class="form-group"><label>Ime</label><input type="text" [(ngModel)]="forma.ime" /></div>
+        <div class="form-group"><label>Prezime</label><input type="text" [(ngModel)]="forma.prezime" /></div>
+      </div>
+      <div class="form-group"><label>Email adresa</label><input type="email" [(ngModel)]="forma.email" /></div>
+      <div class="form-group"><label>Broj telefona</label><input type="tel" [(ngModel)]="forma.telefon" /></div>
+      <div class="form-group"><label>Adresa</label><input type="text" [(ngModel)]="forma.adresa" /></div>
+
+      <div class="form-group">
+        <label>Omiljeni tipovi igracaka</label>
+        <div class="checkbox-wrap">
+          <label *ngFor="let tip of sveTipovi" class="checkbox-item">
+            <input type="checkbox" [checked]="forma.omiljeniTipovi.includes(tip.vrednost)" (change)="toggleTip(tip.vrednost)" />
+            {{ tip.naziv }}
+          </label>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <h3 class="section-title btn-sm">Promena Lozinke (opciono)</h3>
+      <div class="two-col">
+        <div class="form-group"><label>Nova lozinka</label><input type="password" [(ngModel)]="novaLozinka" placeholder="Ostavite prazno ako ne menjate" /></div>
+        <div class="form-group"><label>Potvrda lozinke</label><input type="password" [(ngModel)]="potvrdalozinke" placeholder="Ponovite novu lozinku" /></div>
+      </div>
+
+      <button class="btn btn-zeleno" (click)="sacuvajPromene()">Sacuvaj Promene</button>
+    </div>
+  </div>
+</div>

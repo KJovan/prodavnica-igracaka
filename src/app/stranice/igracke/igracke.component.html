@@ -1,0 +1,93 @@
+<div class="kontejner igracke-page">
+  <h1 class="section-title">IGRAČKE</h1>
+
+  <div *ngIf="poruka" class="msg-success">{{ poruka }}</div>
+  <div *ngIf="greskaP" class="msg-error">{{ greskaP }}</div>
+
+  <div class="filter-panel kartica">
+    <h3 class="filter-naslov">PRETRAGA</h3>
+    <div class="filter-grid">
+      <div class="form-group">
+        <label>Naziv</label>
+        <input type="text" [(ngModel)]="kriterijumi.naziv" placeholder="Naziv igračke" (input)="pretrazi()" />
+      </div>
+      <div class="form-group">
+        <label>Opis</label>
+        <input type="text" [(ngModel)]="kriterijumi.opis" placeholder="Reč iz opisa" (input)="pretrazi()" />
+      </div>
+      <div class="form-group">
+        <label>Tip</label>
+        <select [(ngModel)]="kriterijumi.tip" (change)="pretrazi()">
+          <option value="">Svi tipovi</option>
+          <option value="kocke">Kocke</option>
+          <option value="slikovnice">Slikovnice</option>
+          <option value="figure">Figure</option>
+          <option value="zivotinje">Životinje</option>
+          <option value="vozila">Vozila</option>
+          <option value="sport">Sport</option>
+          <option value="edukativne">Edukativne</option>
+          <option value="kreativne">Kreativne</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Uzrast</label>
+        <input type="number" [(ngModel)]="kriterijumi.uzrast" placeholder="0-18" (input)="pretrazi()" min="0" max="35" />
+      </div>
+      <div class="form-group">
+        <label>Ciljna Grupa</label>
+        <select [(ngModel)]="kriterijumi.ciljnaGrupa" (change)="pretrazi()">
+          <option value="">Sve grupe</option>
+          <option value="devojcica">Za devojčice</option>
+          <option value="decak">Za dečake</option>
+          <option value="svi">Za svu decu</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Min. Cena (RSD)</label>
+        <input type="number" [(ngModel)]="kriterijumi.cenaMin" placeholder="0" (input)="pretrazi()" />
+      </div>
+      <div class="form-group">
+        <label>Max. Cena (RSD)</label>
+        <input type="number" [(ngModel)]="kriterijumi.cenaMax" placeholder="10000" (input)="pretrazi()" />
+      </div>
+      <div class="form-group">
+        <label>Datum Od</label>
+        <input type="date" [(ngModel)]="kriterijumi.datumOd" (change)="pretrazi()" min="2023-01-01" max="2026-04-01"/>
+      </div>
+      <div class="form-group">
+        <label>Datum Do</label>
+        <input type="date" [(ngModel)]="kriterijumi.datumDo" (change)="pretrazi()" min="2023-01-01" max="2026-04-01"/>
+      </div>
+      <div class="form-group">
+        <label>Min. Ocena Recenzija</label>
+        <select [(ngModel)]="kriterijumi.minOcena" (change)="pretrazi()">
+          <option [value]="0">Sve ocene</option>
+          <option [value]="1">★ i više</option>
+          <option [value]="2">★★ i više</option>
+          <option [value]="3">★★★ i više</option>
+          <option [value]="4">★★★★ i više</option>
+          <option [value]="5">★★★★★</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-sivo" (click)="resetujPretragu()">Poništi</button>
+  </div>
+
+  <div class="results-header">
+    <span class="results-count">Pronadjeno: {{ prikazaneIgracke.length }} igracčka</span>
+  </div>
+
+  <div *ngIf="prikazaneIgracke.length > 0" class="grid-igracaka">
+    <app-igracka-card
+      *ngFor="let igracka of prikazaneIgracke"
+      [igracka]="igracka"
+      [uKorpi]="korpaServis.jeUKorpi(igracka.id)"
+      (rezervisiEvent)="rezervisi($event)">
+    </app-igracka-card>
+  </div>
+
+  <div *ngIf="prikazaneIgracke.length === 0" class="empty-state">
+    <p>Nema igra;aka koje odgovaraju zadatim kriterijumima.</p>
+    <button class="btn btn-zeleno" (click)="resetujPretragu()">Prikaži Sve Igracke</button>
+  </div>
+</div>

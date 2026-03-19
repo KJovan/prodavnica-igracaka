@@ -1,0 +1,17 @@
+<div class="igracka-card">
+  <div class="igracka-slika">
+    <img [src]="igracka.slika" alt="{{ igracka.naziv }}" class="slika-img">
+    <span class="tip-badge">{{ formatTip(igracka.tip) }}</span>
+  </div>
+  <div class="igracka-info">
+    <h3 class="naziv"><a [routerLink]="['/igracke', igracka.id]">{{ igracka.naziv }}</a></h3>
+    <div class="igracka-meta">{{ igracka.uzrast }} · {{ formatGrupa(igracka.ciljnaGrupa) }}</div>
+    <p class="opis">{{ igracka.opis.slice(0, 80) }}{{ igracka.opis.length > 80 ? '...' : '' }}</p>
+    <app-ocena [ocena]="prosek()" [ukupnoRecenzija]="igracka.recenzije.length" [mozeKliknuti]="false"></app-ocena>
+    <div class="dno">
+      <span class="cena">{{ igracka.cena | number }} RSD</span>
+      <button *ngIf="!uKorpi" class="btn" (click)="onRezervisati()">Naruči</button>
+      <span *ngIf="uKorpi" class="btn-rez">Rezervisano</span>
+    </div>
+  </div>
+</div>

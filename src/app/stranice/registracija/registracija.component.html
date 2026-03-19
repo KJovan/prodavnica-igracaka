@@ -1,0 +1,29 @@
+<div class="forma-page">
+  <div class="forma-wrap kartica">
+    <h1 class="forma-title">Registracija</h1>
+    <p class="forma-subtitle">Napravite novi nalog</p>
+    <div *ngIf="greska" class="msg-error">{{ greska }}</div>
+    <div class="two-col">
+      <div class="form-group"><label>Ime</label><input type="text"  required [(ngModel)]="forma.ime" placeholder="Vase ime" /></div>
+      <div class="form-group"><label>Prezime</label><input type="text" required [(ngModel)]="forma.prezime" placeholder="Vase prezime" /></div>
+    </div>
+    <div class="form-group"><label>Email adresa</label><input type="email" required [(ngModel)]="forma.email" placeholder="vasa@email.com" /></div>
+    <div class="form-group"><label>Broj telefona</label><input type="tel"  required [(ngModel)]="forma.telefon" placeholder="064 123 4567" /></div>
+    <div class="form-group"><label>Adresa</label><input type="text" required [(ngModel)]="forma.adresa" placeholder="Ulica i broj, grad" /></div>
+    <div class="form-group">
+      <label>Omiljeni tipovi igracaka</label>
+      <div class="checkbox-wrap">
+        <label *ngFor="let tip of sveTipovi" class="checkbox-item">
+          <input type="checkbox" [checked]="forma.omiljeniTipovi.includes(tip.vrednost)" (change)="toggleTip(tip.vrednost)" />
+          {{ tip.naziv }}
+        </label>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="form-group"><label>Lozinka</label><input type="password" minlength="6" required [(ngModel)]="forma.lozinka" placeholder="Min. 6 karaktera" /></div>
+      <div class="form-group"><label>Potvrdite lozinku</label><input type="password" minlength="6" required [(ngModel)]="forma.potvrdaLozinke" placeholder="Ponovite lozinku" /></div>
+    </div>
+    <button class="btn btn-zeleno btn-full" (click)="registruj()">Registruj se</button>
+    <p class="forma-link">Vec imate nalog? <a routerLink="/prijava">Prijavite se</a></p>
+  </div>
+</div>

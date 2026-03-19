@@ -1,0 +1,125 @@
+/* === GLOBALNI STILOVI === */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pozadina: #1a1d23;
+  --pozadina-kartica: #252b33;
+  --pozadina-input: #2c3440;
+  --zelena: #00b020;
+  --zelena-hover: #00d426;
+  --tekst: #c4c8cc;
+  --tekst-svetlo: #ffffff;
+  --tekst-tamno: #8898a4;
+  --ivica: #3c4451;
+  --crvena: #e9191e;
+  --zuta: #f5c518;
+}
+
+body {
+  background-color: var(--pozadina);
+  color: var(--tekst);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  width: 100%;
+}
+
+a {
+  color: var(--zelena);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--zelena-hover);
+}
+
+/* Kontejner - centrira sadrzaj na svim stranicama */
+.kontejner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Kartice */
+.kartica {
+  background-color: var(--pozadina-kartica);
+  border-radius: 6px;
+  border: 1px solid var(--ivica);
+  overflow: hidden;
+}
+.nav-sadrzaj img {
+  display: block;
+  width: 100px;
+}
+
+/* Naslovi sekcija */
+.section-title {
+  color: var(--tekst-svetlo);
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+}
+
+/* Poruke */
+.msg-error {
+  background-color: rgba(233, 25, 30, 0.15);
+  border: 1px solid var(--crvena);
+  color: #ff6b6b;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.msg-success {
+  background-color: rgba(0, 176, 32, 0.15);
+  border: 1px solid var(--zelena);
+  color: var(--zelena-hover);
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+/* Status badgeevi */
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Grid za igracke */
+.grid-igracaka {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Prazno stanje */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--tekst-tamno);
+}
+
+.empty-state p {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--pozadina); }
+::-webkit-scrollbar-thumb { background: var(--ivica); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tekst-tamno); }

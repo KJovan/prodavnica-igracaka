@@ -1,0 +1,29 @@
+.ocena-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  font-size: 15px;
+  color: #3c4451;
+  transition: color 0.1s;
+}
+
+.star.star-active {
+  color: #f5c518;
+}
+
+.star.star-click {
+  cursor: pointer;
+}
+
+.star.hover-star {
+  color: #f5c518 !important;
+}
+
+.ocena-info {
+  font-size: 12px;
+  color: #8898a4;
+  margin-left: 4px;
+}

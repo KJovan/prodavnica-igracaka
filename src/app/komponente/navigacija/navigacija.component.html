@@ -1,0 +1,24 @@
+<nav class="nav">
+  <div class="nav-sadrzaj">
+  <a routerLink="/" class="logo">
+  <img src="../../../assets/Ltb-logo.png" alt="leterboxd-logo">
+  </a>  
+  <ul class="nav-links">
+      <li><a routerLink="/igracke" routerLinkActive="aktivan">Igračke</a></li>
+      <ng-container *ngIf="korisnikServis.jePrijavljen()">
+        <li>
+          <a routerLink="/korpa" routerLinkActive="aktivan" class="nav-korpa">
+            Korpa
+            <span class="badge" *ngIf="korpaServis.dajBrojStavki() > 0">{{ korpaServis.dajBrojStavki() }}</span>
+          </a>
+        </li>
+        <li><a routerLink="/profil" routerLinkActive="aktivan">{{ korisnikServis.dajTrenutnogKorisnika()?.ime }}</a></li>
+        <li><button class="btn-odjava" (click)="odjavi()">Odjava</button></li>
+      </ng-container>
+      <ng-container *ngIf="!korisnikServis.jePrijavljen()">
+        <li><a routerLink="/prijava" routerLinkActive="aktivan">Prijava</a></li>
+        <li><a routerLink="/registracija" class="btn-reg">Registracija</a></li>
+      </ng-container>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,13 @@
+<div class="ocena-wrap">
+  <span *ngFor="let z of [1,2,3,4,5]; let i = index"
+    class="star"
+    [class.star-active]="z <= ocena"
+    [class.star-click]="mozeKliknuti"
+    [class.hover-star]="mozeKliknuti && z <= hoverZvezda"
+    (click)="klikni(z)"
+    (mouseenter)="hoverZvezda = z"
+    (mouseleave)="hoverZvezda = 0"
+  >★</span>
+  <span class="ocena-info" *ngIf="prikaziTekst && ukupnoRecenzija > 0"> {{ formatOcena(ocena) }} ({{ ukupnoRecenzija }})</span>
+  <span class="ocena-info" *ngIf="prikaziTekst && ukupnoRecenzija === 0"> Bez ocena</span>
+</div>
